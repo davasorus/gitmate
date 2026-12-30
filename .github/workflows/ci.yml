@@ -132,7 +132,7 @@ jobs:
 
       - name: golangci-lint
         if: matrix.os == 'ubuntu-latest' # lint is OS-agnostic; run once
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: v2.13.2
           args: ./cmd/... ./internal/...
@@ -198,7 +198,7 @@ jobs:
       # frontend/dist via //go:embed, which only exists after the vite build above.
       # Linting it here means the embed resolves naturally — no placeholder tricks.
       - name: golangci-lint (gui)
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: v2.13.2
           args: ./gui/...
